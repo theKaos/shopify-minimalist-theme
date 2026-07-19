@@ -1,0 +1,13 @@
+<div class="container" style="padding-top: 48px;">
+  <article class="page-narrow">
+    <h1 class="page-title">{{ page.title | escape }}</h1>
+    <div class="rte">{{ page.content }}</div>
+  </article>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.main_page.name",
+  "settings": []
+}
+{% endschema %}

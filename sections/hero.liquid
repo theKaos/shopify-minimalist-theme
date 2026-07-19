@@ -1,0 +1,98 @@
+<section class="hero{% unless section.index == 1 %} section{% endunless %}">
+  <div class="container hero__inner">
+    <div class="hero__content">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="caps-label hero__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+      {%- if section.settings.heading != blank -%}
+        {%- if section.index == 1 and template == 'index' -%}
+          <h1 class="hero__title">{{ section.settings.heading }}</h1>
+        {%- else -%}
+          <h2 class="hero__title">{{ section.settings.heading }}</h2>
+        {%- endif -%}
+      {%- endif -%}
+      {%- if section.settings.text != blank -%}
+        <p class="hero__text">{{ section.settings.text | escape }}</p>
+      {%- endif -%}
+      <div class="hero__actions">
+        {%- if section.settings.button_label != blank -%}
+          <a href="{{ section.settings.button_link | default: routes.all_products_collection_url }}" class="btn btn--primary btn--lg">{{ section.settings.button_label | escape }}</a>
+        {%- endif -%}
+        {%- if section.settings.button_label_2 != blank -%}
+          <a href="{{ section.settings.button_link_2 | default: routes.all_products_collection_url }}" class="btn btn--secondary btn--lg">{{ section.settings.button_label_2 | escape }}</a>
+        {%- endif -%}
+      </div>
+    </div>
+    <div class="hero__media">
+      {%- if section.settings.image -%}
+        {{ section.settings.image
+          | image_url: width: 1200
+          | image_tag:
+            widths: '600, 900, 1200',
+            sizes: '(max-width: 989px) 100vw, 50vw',
+            alt: section.settings.image.alt,
+            loading: 'eager',
+            fetchpriority: 'high'
+        }}
+      {%- else -%}
+        <div class="media-placeholder" aria-hidden="true">{{ 'general.placeholder.image' | t }}</div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.hero.name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:sections.hero.settings.eyebrow",
+      "default": "Kollektion Herbst 2026"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "t:sections.hero.settings.heading",
+      "default": "Weniger, aber besser."
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "t:sections.hero.settings.text",
+      "default": "Zeitlose Essentials aus zertifizierten Materialien — für einen Kleiderschrank, der bleibt."
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:sections.hero.settings.image"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:sections.hero.settings.button_label",
+      "default": "Jetzt entdecken"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "t:sections.hero.settings.button_link"
+    },
+    {
+      "type": "text",
+      "id": "button_label_2",
+      "label": "t:sections.hero.settings.button_label_2",
+      "default": "Neuheiten"
+    },
+    {
+      "type": "url",
+      "id": "button_link_2",
+      "label": "t:sections.hero.settings.button_link_2"
+    }
+  ],
+  "presets": [
+    { "name": "t:sections.hero.name" }
+  ]
+}
+{% endschema %}

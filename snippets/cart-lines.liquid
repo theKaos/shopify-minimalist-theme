@@ -1,0 +1,59 @@
+{%- comment -%}
+  Warenkorb-Zeilen — genutzt von Cart-Seite und Cart-Drawer.
+  Ohne JS: Mengenänderung über das Cart-Formular (updates[]),
+  Entfernen über den /change-Link. Mit JS: AJAX über data-cart-line.
+{%- endcomment -%}
+{%- for item in cart.items -%}
+  <div class="cart-line" data-cart-line="{{ forloop.index }}">
+    <div class="cart-line__media">
+      {%- if item.image -%}
+        {{ item.image | image_url: width: 200 | image_tag: alt: item.image.alt | default: item.product.title, loading: 'lazy' }}
+      {%- endif -%}
+    </div>
+    <div>
+      <a class="cart-line__title" href="{{ item.url }}">{{ item.product.title | escape }}</a>
+      {%- unless item.product.has_only_default_variant -%}
+        <p class="cart-line__variant">{{ item.variant.title | escape }}</p>
+      {%- else -%}
+        <p class="cart-line__variant"></p>
+      {%- endunless -%}
+      {%- for property in item.properties -%}
+        {%- if property.last != blank and property.first.first != '_' -%}
+          <p class="cart-line__variant">{{ property.first }}: {{ property.last }}</p>
+        {%- endif -%}
+      {%- endfor -%}
+      <div class="cart-line__actions">
+        <div class="qty">
+          <button type="button" class="qty__btn" data-qty-minus aria-label="{{ 'cart.general.decrease' | t: title: item.product.title }}">−</button>
+          <input
+            class="qty__input"
+            type="number"
+            name="updates[]"
+            value="{{ item.quantity }}"
+            min="0"
+            inputmode="numeric"
+            aria-label="{{ 'cart.general.quantity_for' | t: title: item.product.title }}"
+            {% if in_drawer %}form="CartDrawerForm"{% endif %}
+          >
+          <button type="button" class="qty__btn" data-qty-plus aria-label="{{ 'cart.general.increase' | t: title: item.product.title }}">+</button>
+        </div>
+        <a
+          class="cart-line__remove"
+          href="{{ item.url_to_remove }}"
+          data-cart-remove
+        >{{ 'cart.general.remove' | t }}<span class="visually-hidden">: {{ item.product.title | escape }}</span></a>
+      </div>
+    </div>
+    <div class="cart-line__price">
+      {%- if item.original_line_price != item.final_line_price -%}
+        <s class="price__compare">{{ item.original_line_price | money }}</s>
+        {{ item.final_line_price | money }}
+      {%- else -%}
+        {{ item.final_line_price | money }}
+      {%- endif -%}
+      {%- if item.unit_price_measurement -%}
+        <br><span class="price__unit">{{ item.unit_price | money }} / {{ item.unit_price_measurement.reference_unit }}</span>
+      {%- endif -%}
+    </div>
+  </div>
+{%- endfor -%}

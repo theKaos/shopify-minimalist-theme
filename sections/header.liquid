@@ -1,0 +1,138 @@
+<header class="site-header">
+  <div class="container site-header__inner">
+    <button
+      type="button"
+      class="icon-btn site-header__burger"
+      data-dialog-open="MenuDrawer"
+      aria-haspopup="dialog"
+      aria-label="{{ 'general.header.menu' | t }}"
+    >
+      {% render 'icon', name: 'menu' %}
+    </button>
+
+    <nav class="site-header__nav" aria-label="{{ 'accessibility.main_navigation' | t }}">
+      {%- for link in section.settings.menu.links -%}
+        <a
+          href="{{ link.url }}"
+          {% if link.current %}aria-current="page"{% endif %}
+        >{{ link.title | escape }}</a>
+      {%- endfor -%}
+    </nav>
+
+    <a href="{{ routes.root_url }}" class="site-header__logo">
+      {%- if section.settings.logo -%}
+        {{ section.settings.logo | image_url: width: 300 | image_tag: alt: shop.name, loading: 'eager' }}
+      {%- else -%}
+        {{ shop.name }}
+      {%- endif -%}
+    </a>
+
+    <div class="site-header__actions">
+      <button
+        type="button"
+        class="icon-btn"
+        data-dialog-open="SearchModal"
+        aria-haspopup="dialog"
+        aria-label="{{ 'general.header.search' | t }}"
+      >
+        {% render 'icon', name: 'search' %}
+      </button>
+      {%- if shop.customer_accounts_enabled -%}
+        <a
+          class="icon-btn"
+          href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}"
+          aria-label="{{ 'general.header.account' | t }}"
+        >
+          {% render 'icon', name: 'user' %}
+        </a>
+      {%- endif -%}
+      <span class="site-header__cart">
+        {%- if settings.cart_type == 'drawer' and template.name != 'cart' -%}
+          <button
+            type="button"
+            class="icon-btn"
+            data-dialog-open="CartDrawer"
+            aria-haspopup="dialog"
+            data-cart-count-label
+            aria-label="{{ 'cart.general.cart_label' | t: count: cart.item_count }}"
+          >
+            {% render 'icon', name: 'shopping-bag' %}
+          </button>
+        {%- else -%}
+          <a
+            class="icon-btn"
+            href="{{ routes.cart_url }}"
+            data-cart-count-label
+            aria-label="{{ 'cart.general.cart_label' | t: count: cart.item_count }}"
+          >
+            {% render 'icon', name: 'shopping-bag' %}
+          </a>
+        {%- endif -%}
+        <span class="cart-count" aria-hidden="true" data-cart-count {% if cart.item_count == 0 %}hidden{% endif %}>{{ cart.item_count }}</span>
+      </span>
+    </div>
+  </div>
+</header>
+
+<dialog id="MenuDrawer" class="drawer drawer--left" aria-label="{{ 'general.header.menu' | t }}">
+  <div class="drawer__header">
+    <p class="drawer__title">{{ 'general.header.menu' | t }}</p>
+    <button type="button" class="icon-btn" data-dialog-close aria-label="{{ 'accessibility.close' | t }}">×</button>
+  </div>
+  <div class="drawer__body">
+    <nav aria-label="{{ 'accessibility.main_navigation' | t }}">
+      <ul class="mobile-nav">
+        {%- for link in section.settings.menu.links -%}
+          <li>
+            <a href="{{ link.url }}" {% if link.current %}aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </nav>
+  </div>
+</dialog>
+
+<dialog id="SearchModal" class="modal" aria-label="{{ 'general.search.title' | t }}">
+  <div class="drawer__header">
+    <p class="drawer__title">{{ 'general.search.title' | t }}</p>
+    <button type="button" class="icon-btn" data-dialog-close aria-label="{{ 'accessibility.close' | t }}">×</button>
+  </div>
+  <div style="padding: 24px;">
+    <form action="{{ routes.search_url }}" method="get" role="search">
+      <div class="field">
+        <label class="field__label" for="HeaderSearchInput">{{ 'general.search.label' | t }}</label>
+        <input
+          class="field__input"
+          type="search"
+          id="HeaderSearchInput"
+          name="q"
+          value="{{ search.terms | escape }}"
+          placeholder="{{ 'general.search.placeholder' | t }}"
+          autofocus
+        >
+      </div>
+      <div style="margin-top: 16px;">
+        <button type="submit" class="btn btn--primary btn--full">{{ 'general.search.submit' | t }}</button>
+      </div>
+    </form>
+  </div>
+</dialog>
+
+{% schema %}
+{
+  "name": "t:sections.header.name",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "t:sections.header.settings.logo"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "t:sections.header.settings.menu",
+      "default": "main-menu"
+    }
+  ]
+}
+{% endschema %}

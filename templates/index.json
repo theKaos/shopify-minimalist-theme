@@ -1,0 +1,18 @@
+{
+  "sections": {
+    "hero": { "type": "hero", "settings": {} },
+    "featured": { "type": "featured-collection", "settings": {} },
+    "values": {
+      "type": "value-props",
+      "blocks": {
+        "v1": { "type": "item", "settings": { "heading": "Faire Produktion", "text": "Zertifizierte Partnerbetriebe in Europa." } },
+        "v2": { "type": "item", "settings": { "heading": "Langlebige Materialien", "text": "GOTS-zertifizierte Naturfasern." } },
+        "v3": { "type": "item", "settings": { "heading": "Kostenlose Rückgabe", "text": "30 Tage, ohne Wenn und Aber." } }
+      },
+      "block_order": ["v1", "v2", "v3"],
+      "settings": {}
+    },
+    "newsletter": { "type": "newsletter", "settings": {} }
+  },
+  "order": ["hero", "featured", "values", "newsletter"]
+}

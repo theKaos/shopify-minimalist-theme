@@ -1,0 +1,266 @@
+{
+  "accessibility": {
+    "skip_to_content": "Zum Inhalt springen",
+    "main_navigation": "Hauptnavigation",
+    "close": "Schließen",
+    "breadcrumbs": "Brotkrumen",
+    "pagination": "Seitennummerierung"
+  },
+  "general": {
+    "meta": {
+      "tags": "Getaggt mit {{ tags }}",
+      "page": "Seite {{ page }}"
+    },
+    "header": {
+      "menu": "Menü",
+      "search": "Suche",
+      "account": "Konto"
+    },
+    "search": {
+      "title": "Suche",
+      "label": "Suchbegriff",
+      "placeholder": "Wonach suchst du?",
+      "submit": "Suchen",
+      "hint": "Gib einen Suchbegriff ein, um Produkte, Artikel und Seiten zu finden.",
+      "results_count": "{{ count }} Ergebnisse für „{{ terms }}\"",
+      "no_results": "Keine Ergebnisse für „{{ terms }}\". Prüfe die Schreibweise oder versuche einen anderen Begriff.",
+      "type_article": "Artikel",
+      "type_page": "Seite"
+    },
+    "breadcrumbs": {
+      "home": "Start"
+    },
+    "pagination": {
+      "previous": "Vorherige Seite",
+      "next": "Nächste Seite",
+      "page": "Seite"
+    },
+    "newsletter": {
+      "label": "E-Mail",
+      "placeholder": "du@beispiel.de",
+      "submit": "Anmelden",
+      "success": "Danke für deine Anmeldung. Bitte bestätige sie über die E-Mail, die wir dir geschickt haben."
+    },
+    "footer": {
+      "tax_note": "Alle Preise inkl. MwSt."
+    },
+    "404": {
+      "title": "Seite nicht gefunden",
+      "text": "Die Seite, die du suchst, gibt es nicht (mehr).",
+      "button": "Zur Startseite"
+    },
+    "password": {
+      "title": "Bald geht's los",
+      "text": "Unser Shop ist noch nicht geöffnet. Trage das Passwort ein, wenn du eins hast.",
+      "label": "Passwort",
+      "submit": "Eintreten"
+    },
+    "placeholder": {
+      "image": "Bild",
+      "product": "Produkt",
+      "product_title": "Beispielprodukt"
+    }
+  },
+  "sections": {
+    "featured_collection": {
+      "view_all": "Alle ansehen"
+    }
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "In den Warenkorb",
+      "sold_out": "Ausverkauft",
+      "unavailable": "Nicht verfügbar",
+      "on_sale": "Sale",
+      "no_image": "Produkt",
+      "tax_note": "inkl. MwSt., zzgl. Versand.",
+      "shipping_policy": "Versandinformationen",
+      "quantity": "Menge",
+      "variant_label": "Variante",
+      "increase_quantity": "Menge erhöhen",
+      "decrease_quantity": "Menge verringern",
+      "low_stock": {
+        "one": "Nur noch {{ count }} verfügbar",
+        "other": "Nur noch {{ count }} verfügbar"
+      },
+      "sale_from": "Reduziert von {{ from }} auf {{ to }}",
+      "variant_selected": "Ausgewählt: {{ title }}",
+      "variant_sold_out": "{{ title }} ist ausverkauft"
+    }
+  },
+  "cart": {
+    "general": {
+      "title": "Warenkorb",
+      "close": "Warenkorb schließen",
+      "empty": "Dein Warenkorb ist leer.",
+      "subtotal": "Zwischensumme",
+      "summary": "Übersicht",
+      "total": "Gesamt",
+      "tax_note": "inkl. MwSt. Versandkosten werden an der Kasse berechnet.",
+      "checkout": "Zur Kasse",
+      "view_cart": "Warenkorb ansehen",
+      "update": "Warenkorb aktualisieren",
+      "continue_shopping": "Jetzt entdecken",
+      "note_label": "Anmerkung zur Bestellung",
+      "payment_note": "Sichere Zahlung über den Shopify-Checkout",
+      "free_shipping_remaining": "Noch {{ amount }} bis zum kostenlosen Versand",
+      "added": "In den Warenkorb gelegt.",
+      "removed": "Artikel entfernt.",
+      "error": "Das hat leider nicht geklappt. Bitte versuche es noch einmal.",
+      "remove": "Entfernen",
+      "quantity_for": "Menge für {{ title }}",
+      "increase": "Menge erhöhen: {{ title }}",
+      "decrease": "Menge verringern: {{ title }}",
+      "cart_label": {
+        "one": "Warenkorb, {{ count }} Artikel",
+        "other": "Warenkorb, {{ count }} Artikel"
+      },
+      "cart_label_js": "Warenkorb, {{ count }} Artikel"
+    }
+  },
+  "collections": {
+    "general": {
+      "items_count": {
+        "one": "{{ count }} Artikel",
+        "other": "{{ count }} Artikel"
+      },
+      "empty": "In dieser Kategorie sind gerade keine Produkte.",
+      "all_collections": "Alle Kategorien"
+    },
+    "sorting": {
+      "title": "Sortieren"
+    },
+    "filtering": {
+      "title": "Filter",
+      "remove_filter": "Filter entfernen",
+      "clear_all": "Alle zurücksetzen",
+      "price_from": "Preis von (€)",
+      "price_to": "Preis bis (€)",
+      "apply": "Filter anwenden"
+    }
+  },
+  "contact": {
+    "form": {
+      "name": "Name",
+      "email": "E-Mail",
+      "message": "Nachricht",
+      "submit": "Nachricht senden",
+      "success": "Danke für deine Nachricht. Wir melden uns so schnell wie möglich.",
+      "error_heading": "Bitte prüfe die folgenden Felder:"
+    }
+  },
+  "blogs": {
+    "comments": {
+      "title": {
+        "one": "{{ count }} Kommentar",
+        "other": "{{ count }} Kommentare"
+      },
+      "form_title": "Kommentar schreiben",
+      "success": "Danke für deinen Kommentar. Er wird nach Prüfung veröffentlicht.",
+      "name": "Name",
+      "email": "E-Mail",
+      "message": "Kommentar",
+      "submit": "Kommentar senden"
+    }
+  },
+  "customer": {
+    "general": {
+      "email": "E-Mail",
+      "password": "Passwort",
+      "first_name": "Vorname",
+      "last_name": "Nachname"
+    },
+    "login": {
+      "title": "Anmelden",
+      "hint": "Melde dich mit deiner E-Mail-Adresse an.",
+      "submit": "Anmelden",
+      "forgot_password": "Passwort vergessen?",
+      "create_account": "Neues Konto erstellen"
+    },
+    "recover": {
+      "title": "Passwort zurücksetzen",
+      "hint": "Wir schicken dir eine E-Mail mit einem Link zum Zurücksetzen.",
+      "success": "Wenn ein Konto mit dieser E-Mail existiert, haben wir dir einen Link geschickt.",
+      "submit": "Link anfordern"
+    },
+    "register": {
+      "title": "Konto erstellen",
+      "hint": "Mit einem Konto siehst du deine Bestellungen und Adressen an einem Ort.",
+      "submit": "Konto erstellen",
+      "have_account": "Du hast schon ein Konto? Anmelden"
+    },
+    "account": {
+      "title": "Mein Konto",
+      "log_out": "Abmelden",
+      "welcome": "Schön, dass du da bist, {{ name }}.",
+      "details": "Kontodaten",
+      "view_addresses": "Adressen ansehen ({{ count }})"
+    },
+    "orders": {
+      "title": "Bestellungen",
+      "order_number": "Bestellung",
+      "date": "Datum",
+      "payment_status": "Zahlung",
+      "fulfillment_status": "Versand",
+      "total": "Gesamt",
+      "none": "Du hast noch keine Bestellungen aufgegeben."
+    },
+    "order": {
+      "title": "Bestellung {{ name }}",
+      "back": "Zurück zum Konto",
+      "placed_on": "Aufgegeben am",
+      "cancelled": "Diese Bestellung wurde storniert.",
+      "items": "Bestellte Artikel",
+      "product": "Produkt",
+      "price": "Preis",
+      "quantity": "Menge",
+      "total": "Gesamt",
+      "subtotal": "Zwischensumme",
+      "shipping": "Versand",
+      "tax": "Steuern",
+      "billing_address": "Rechnungsadresse",
+      "shipping_address": "Lieferadresse"
+    },
+    "addresses": {
+      "title": "Adressen",
+      "add_new": "Neue Adresse hinzufügen",
+      "save": "Adresse speichern",
+      "default": "Standardadresse",
+      "edit": "Bearbeiten",
+      "set_default": "Als Standardadresse verwenden",
+      "delete": "Adresse löschen",
+      "address1": "Straße und Hausnummer",
+      "address2": "Adresszusatz (optional)",
+      "zip": "Postleitzahl",
+      "city": "Ort",
+      "country": "Land",
+      "phone": "Telefon (optional)"
+    },
+    "reset_password": {
+      "title": "Neues Passwort festlegen",
+      "hint": "Lege ein neues Passwort für {{ email }} fest.",
+      "password": "Neues Passwort",
+      "password_confirm": "Neues Passwort bestätigen",
+      "submit": "Passwort speichern"
+    },
+    "activate_account": {
+      "title": "Konto aktivieren",
+      "hint": "Lege ein Passwort fest, um dein Konto zu aktivieren.",
+      "password": "Passwort",
+      "password_confirm": "Passwort bestätigen",
+      "submit": "Konto aktivieren",
+      "decline": "Ablehnen"
+    }
+  },
+  "gift_cards": {
+    "issued": {
+      "title": "Hier ist dein Geschenkgutschein über {{ value }} für {{ shop }}",
+      "subtext": "Dein Geschenkgutschein",
+      "text": "Ein Geschenkgutschein über {{ value }} — für dich.",
+      "expired": "Dieser Gutschein ist abgelaufen.",
+      "code_label": "Gutscheincode",
+      "balance": "Aktuelles Guthaben",
+      "shop_link": "Jetzt einlösen"
+    }
+  }
+}

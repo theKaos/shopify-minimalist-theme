@@ -1,0 +1,45 @@
+{%- comment -%}
+  Adress-Formularfelder (für Neuanlage und Bearbeitung).
+  Nutzt eindeutige IDs pro Formular über form.id.
+{%- endcomment -%}
+{%- assign fid = form.id | default: 'new' -%}
+<div class="field">
+  <label class="field__label" for="AddrFirstName-{{ fid }}">{{ 'customer.general.first_name' | t }}</label>
+  <input class="field__input" type="text" id="AddrFirstName-{{ fid }}" name="address[first_name]" value="{{ form.first_name }}" autocomplete="given-name">
+</div>
+<div class="field">
+  <label class="field__label" for="AddrLastName-{{ fid }}">{{ 'customer.general.last_name' | t }}</label>
+  <input class="field__input" type="text" id="AddrLastName-{{ fid }}" name="address[last_name]" value="{{ form.last_name }}" autocomplete="family-name">
+</div>
+<div class="field">
+  <label class="field__label" for="AddrAddress1-{{ fid }}">{{ 'customer.addresses.address1' | t }}</label>
+  <input class="field__input" type="text" id="AddrAddress1-{{ fid }}" name="address[address1]" value="{{ form.address1 }}" autocomplete="address-line1">
+</div>
+<div class="field">
+  <label class="field__label" for="AddrAddress2-{{ fid }}">{{ 'customer.addresses.address2' | t }}</label>
+  <input class="field__input" type="text" id="AddrAddress2-{{ fid }}" name="address[address2]" value="{{ form.address2 }}" autocomplete="address-line2">
+</div>
+<div class="field">
+  <label class="field__label" for="AddrZip-{{ fid }}">{{ 'customer.addresses.zip' | t }}</label>
+  <input class="field__input" type="text" id="AddrZip-{{ fid }}" name="address[zip]" value="{{ form.zip }}" autocomplete="postal-code">
+</div>
+<div class="field">
+  <label class="field__label" for="AddrCity-{{ fid }}">{{ 'customer.addresses.city' | t }}</label>
+  <input class="field__input" type="text" id="AddrCity-{{ fid }}" name="address[city]" value="{{ form.city }}" autocomplete="address-level2">
+</div>
+<div class="field select-wrap">
+  <label class="field__label" for="AddrCountry-{{ fid }}">{{ 'customer.addresses.country' | t }}</label>
+  <select
+    class="field__select"
+    id="AddrCountry-{{ fid }}"
+    name="address[country]"
+    data-default="{{ form.country }}"
+    autocomplete="country-name"
+  >
+    {{ all_country_option_tags }}
+  </select>
+</div>
+<div class="field">
+  <label class="field__label" for="AddrPhone-{{ fid }}">{{ 'customer.addresses.phone' | t }}</label>
+  <input class="field__input" type="tel" id="AddrPhone-{{ fid }}" name="address[phone]" value="{{ form.phone }}" autocomplete="tel">
+</div>

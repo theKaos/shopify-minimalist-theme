@@ -1,0 +1,32 @@
+{%- comment -%}
+  Brotkrumen-Navigation (WCAG: nav mit aria-label, aria-current="page").
+{%- endcomment -%}
+<nav class="breadcrumbs" aria-label="{{ 'accessibility.breadcrumbs' | t }}">
+  <ol>
+    <li>
+      <a href="{{ routes.root_url }}">{{ 'general.breadcrumbs.home' | t }}</a>
+      <span class="breadcrumbs__sep" aria-hidden="true">/</span>
+    </li>
+    {%- if template contains 'product' and collection -%}
+      <li>
+        <a href="{{ collection.url }}">{{ collection.title | escape }}</a>
+        <span class="breadcrumbs__sep" aria-hidden="true">/</span>
+      </li>
+      <li><span aria-current="page">{{ product.title | escape }}</span></li>
+    {%- elsif template contains 'product' -%}
+      <li><span aria-current="page">{{ product.title | escape }}</span></li>
+    {%- elsif template contains 'collection' -%}
+      <li><span aria-current="page">{{ collection.title | escape }}</span></li>
+    {%- elsif template contains 'blog' -%}
+      <li><span aria-current="page">{{ blog.title | escape }}</span></li>
+    {%- elsif template contains 'article' -%}
+      <li>
+        <a href="{{ blog.url }}">{{ blog.title | escape }}</a>
+        <span class="breadcrumbs__sep" aria-hidden="true">/</span>
+      </li>
+      <li><span aria-current="page">{{ article.title | escape }}</span></li>
+    {%- elsif template contains 'page' -%}
+      <li><span aria-current="page">{{ page.title | escape }}</span></li>
+    {%- endif -%}
+  </ol>
+</nav>

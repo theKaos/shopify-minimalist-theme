@@ -1,0 +1,45 @@
+<dialog id="CartDrawer" class="drawer" aria-label="{{ 'cart.general.title' | t }}">
+  <div class="drawer__content-wrap" style="display: flex; flex-direction: column; height: 100%;">
+    <span data-drawer-cart-count="{{ cart.item_count }}" hidden></span>
+    <div class="drawer__header">
+      <h2 class="drawer__title">{{ 'cart.general.title' | t }} ({{ cart.item_count }})</h2>
+      <button type="button" class="icon-btn" data-dialog-close aria-label="{{ 'cart.general.close' | t }}">×</button>
+    </div>
+    <div class="drawer__body">
+      {%- if cart.item_count == 0 -%}
+        <p style="font-size: 14px; color: var(--text-secondary); padding: 32px 0;">{{ 'cart.general.empty' | t }}</p>
+      {%- else -%}
+        <form action="{{ routes.cart_url }}" method="post" id="CartDrawerForm">
+          {% render 'cart-lines', in_drawer: true %}
+          <noscript>
+            <div style="padding: 16px 0;">
+              <button type="submit" name="update" class="btn btn--secondary btn--full">{{ 'cart.general.update' | t }}</button>
+            </div>
+          </noscript>
+        </form>
+      {%- endif -%}
+    </div>
+    {%- if cart.item_count > 0 -%}
+      <div class="drawer__footer">
+        <div style="display: flex; justify-content: space-between; font-size: 15px; font-weight: 600; margin-bottom: 6px;">
+          <span>{{ 'cart.general.subtotal' | t }}</span>
+          <span>{{ cart.total_price | money }}</span>
+        </div>
+        <p style="font-size: 12px; color: var(--text-secondary); margin: 0 0 16px;">{{ 'cart.general.tax_note' | t }}</p>
+        <form action="{{ routes.cart_url }}" method="post">
+          <button type="submit" name="checkout" class="btn btn--primary btn--lg btn--full">{{ 'cart.general.checkout' | t }}</button>
+        </form>
+        <div style="margin-top: 10px;">
+          <a href="{{ routes.cart_url }}" class="btn btn--ghost btn--full">{{ 'cart.general.view_cart' | t }}</a>
+        </div>
+      </div>
+    {%- endif -%}
+  </div>
+</dialog>
+
+{% schema %}
+{
+  "name": "t:sections.cart_drawer.name",
+  "settings": []
+}
+{% endschema %}

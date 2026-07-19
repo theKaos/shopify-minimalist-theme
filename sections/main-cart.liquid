@@ -1,0 +1,83 @@
+<div class="container" style="padding-top: 48px;" data-cart-page>
+  <h1 class="plp-head__title" style="margin-bottom: 32px;">{{ 'cart.general.title' | t }}</h1>
+
+  {%- if cart.item_count == 0 -%}
+    <div class="cart-empty">
+      <p>{{ 'cart.general.empty' | t }}</p>
+      <a href="{{ routes.all_products_collection_url }}" class="btn btn--primary">{{ 'cart.general.continue_shopping' | t }}</a>
+    </div>
+  {%- else -%}
+    <div class="cart-layout">
+      <form action="{{ routes.cart_url }}" method="post" id="CartPageForm" style="border-top: 1px solid var(--border-default);">
+        {% render 'cart-lines' %}
+        <noscript>
+          <div style="padding: 16px 0;">
+            <button type="submit" name="update" class="btn btn--secondary">{{ 'cart.general.update' | t }}</button>
+          </div>
+        </noscript>
+      </form>
+
+      <aside class="cart-summary" aria-label="{{ 'cart.general.summary' | t }}">
+        <h2>{{ 'cart.general.summary' | t }}</h2>
+        <dl>
+          <div>
+            <dt>{{ 'cart.general.subtotal' | t }}</dt>
+            <dd>{{ cart.items_subtotal_price | money }}</dd>
+          </div>
+          {%- if cart.cart_level_discount_applications.size > 0 -%}
+            {%- for discount in cart.cart_level_discount_applications -%}
+              <div>
+                <dt>{{ discount.title | escape }}</dt>
+                <dd>−{{ discount.total_allocated_amount | money }}</dd>
+              </div>
+            {%- endfor -%}
+          {%- endif -%}
+        </dl>
+
+        {%- if settings.free_shipping_threshold > 0 -%}
+          {%- assign threshold_cents = settings.free_shipping_threshold | times: 100 -%}
+          {%- if cart.total_price < threshold_cents -%}
+            {%- assign remaining = threshold_cents | minus: cart.total_price -%}
+            {%- assign remaining_money = remaining | money -%}
+            <p class="cart-shipping-hint">{{ 'cart.general.free_shipping_remaining' | t: amount: remaining_money }}</p>
+          {%- endif -%}
+        {%- endif -%}
+
+        <div class="cart-summary__total">
+          <span>{{ 'cart.general.total' | t }}</span>
+          <span>{{ cart.total_price | money }}</span>
+        </div>
+        <p style="font-size: 12px; color: var(--text-secondary); margin: -12px 0 20px;">{{ 'cart.general.tax_note' | t }}</p>
+
+        {%- if section.settings.show_note -%}
+          <details style="margin-bottom: 20px;">
+            <summary style="cursor: pointer; font-size: 14px; min-height: 44px; display: flex; align-items: center;">{{ 'cart.general.note_label' | t }}</summary>
+            <div class="field">
+              <label class="field__label visually-hidden" for="CartNote">{{ 'cart.general.note_label' | t }}</label>
+              <textarea class="field__textarea" id="CartNote" name="note" form="CartPageForm">{{ cart.note }}</textarea>
+            </div>
+          </details>
+        {%- endif -%}
+
+        <button type="submit" name="checkout" form="CartPageForm" class="btn btn--primary btn--lg btn--full">
+          {{ 'cart.general.checkout' | t }}
+        </button>
+        <p class="cart-summary__note">{{ 'cart.general.payment_note' | t }}</p>
+      </aside>
+    </div>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.main_cart.name",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_note",
+      "label": "t:sections.main_cart.settings.show_note",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,61 @@
+<div class="container account-layout" style="padding-top: 48px;">
+  <div class="section-head">
+    <h1 class="plp-head__title" style="font-size: var(--text-2xl);">{{ 'customer.addresses.title' | t }}</h1>
+    <a class="section-head__link" href="{{ routes.account_url }}">{{ 'customer.order.back' | t }}</a>
+  </div>
+
+  <details style="margin-bottom: 40px;">
+    <summary class="btn btn--secondary" style="display: inline-flex;">{{ 'customer.addresses.add_new' | t }}</summary>
+    <div style="max-width: 440px; margin-top: 24px;">
+      {%- form 'customer_address', customer.new_address -%}
+        {% render 'address-form-fields', form: form %}
+        <div style="margin-top: 24px; display: flex; gap: 12px;">
+          <button type="submit" class="btn btn--primary">{{ 'customer.addresses.save' | t }}</button>
+        </div>
+      {%- endform -%}
+    </div>
+  </details>
+
+  <div class="address-grid">
+    {%- paginate customer.addresses by 12 -%}
+      {%- for address in customer.addresses -%}
+        <div class="address-card">
+          {%- if address == customer.default_address -%}
+            <p class="caps-label" style="margin: 0 0 12px;">{{ 'customer.addresses.default' | t }}</p>
+          {%- endif -%}
+          {{ address | format_address }}
+          <details style="margin-top: 16px;">
+            <summary class="btn btn--ghost btn--sm" style="display: inline-flex;">{{ 'customer.addresses.edit' | t }}</summary>
+            <div style="margin-top: 16px;">
+              {%- form 'customer_address', address -%}
+                {% render 'address-form-fields', form: form %}
+                <label class="check" style="margin-top: 12px;">
+                  <span class="check__box">
+                    <input type="checkbox" name="address[default]" value="1" {% if address == customer.default_address %}checked{% endif %}>
+                    <span class="check__mark" aria-hidden="true"></span>
+                  </span>
+                  {{ 'customer.addresses.set_default' | t }}
+                </label>
+                <div style="margin-top: 16px; display: flex; gap: 12px;">
+                  <button type="submit" class="btn btn--primary btn--sm">{{ 'customer.addresses.save' | t }}</button>
+                </div>
+              {%- endform -%}
+            </div>
+          </details>
+          <form method="post" action="/account/addresses/{{ address.id }}" style="margin-top: 8px;">
+            <input type="hidden" name="_method" value="delete">
+            <button type="submit" class="cart-line__remove">{{ 'customer.addresses.delete' | t }}</button>
+          </form>
+        </div>
+      {%- endfor -%}
+      {% render 'pagination', paginate: paginate %}
+    {%- endpaginate -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.main_addresses.name",
+  "settings": []
+}
+{% endschema %}

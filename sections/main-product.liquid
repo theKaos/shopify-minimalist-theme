@@ -1,0 +1,217 @@
+<div class="container" style="padding-top: 32px;">
+  {% render 'breadcrumbs' %}
+
+  <div class="pdp">
+    <div class="pdp__gallery">
+      {%- if product.media.size > 0 -%}
+        {%- for media in product.media limit: 5 -%}
+          <div class="pdp__media {% if forloop.first %}pdp__media--main{% else %}pdp__media--thumb{% endif %}">
+            {%- case media.media_type -%}
+              {%- when 'image' -%}
+                {%- liquid
+                  assign img_loading = 'lazy'
+                  if forloop.first
+                    assign img_loading = 'eager'
+                  endif
+                -%}
+                {{ media
+                  | image_url: width: 1400
+                  | image_tag:
+                    widths: '600, 900, 1200, 1400',
+                    sizes: '(max-width: 989px) 100vw, 55vw',
+                    alt: media.alt | default: product.title,
+                    loading: img_loading
+                }}
+              {%- when 'video' or 'external_video' -%}
+                {{ media | media_tag: controls: true }}
+              {%- else -%}
+                {{ media | media_tag }}
+            {%- endcase -%}
+          </div>
+        {%- endfor -%}
+      {%- else -%}
+        <div class="pdp__media pdp__media--main">
+          <div class="media-placeholder" aria-hidden="true">{{ 'general.placeholder.image' | t }}</div>
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="pdp__info">
+      {%- assign current_variant = product.selected_or_first_available_variant -%}
+
+      {%- if product.available == false -%}
+        <span class="badge badge--soldout">{{ 'products.product.sold_out' | t }}</span>
+      {%- elsif current_variant.compare_at_price > current_variant.price -%}
+        <span class="badge badge--sale">{{ 'products.product.on_sale' | t }}</span>
+      {%- endif -%}
+
+      <h1 class="pdp__title">{{ product.title | escape }}</h1>
+
+      {%- if product.vendor != blank and product.vendor != shop.name -%}
+        <p class="pdp__meta">{{ product.vendor | escape }}</p>
+      {%- endif -%}
+
+      {% render 'price', product: product, size: 'lg', id: 'PdpPrice' %}
+      <p class="pdp__tax-note">
+        {{ 'products.product.tax_note' | t }}
+        {%- if shop.shipping_policy.url %}
+          <a href="{{ shop.shipping_policy.url }}">{{ 'products.product.shipping_policy' | t }}</a>
+        {%- endif -%}
+      </p>
+
+      {%- form 'product', product, data-product-form: '' -%}
+        <input type="hidden" name="id" value="{{ current_variant.id }}">
+
+        {%- unless product.has_only_default_variant -%}
+          <div data-variant-picker>
+            {%- for option in product.options_with_values -%}
+              <fieldset class="variant-picker">
+                <legend class="caps-label variant-picker__legend">
+                  {{ option.name | escape }} — <span data-selected-option>{{ option.selected_value }}</span>
+                </legend>
+                <div class="variant-picker__options">
+                  {%- for value in option.values -%}
+                    <span class="variant-btn">
+                      <input
+                        type="radio"
+                        id="Option-{{ option.position }}-{{ forloop.index }}"
+                        name="option{{ option.position }}"
+                        value="{{ value | escape }}"
+                        {% if option.selected_value == value %}checked{% endif %}
+                      >
+                      <span aria-hidden="true">{{ value }}</span>
+                      <label class="visually-hidden" for="Option-{{ option.position }}-{{ forloop.index }}">{{ value }}</label>
+                    </span>
+                  {%- endfor -%}
+                </div>
+              </fieldset>
+            {%- endfor -%}
+            <p class="visually-hidden" role="status" aria-live="polite" data-variant-live></p>
+          </div>
+          <noscript>
+            <div class="field select-wrap" style="margin-bottom: 20px;">
+              <label class="field__label" for="VariantSelect">{{ 'products.product.variant_label' | t }}</label>
+              <select class="field__select" id="VariantSelect" name="id">
+                {%- for variant in product.variants -%}
+                  <option
+                    value="{{ variant.id }}"
+                    {% if variant == current_variant %}selected{% endif %}
+                    {% if variant.available == false %}disabled{% endif %}
+                  >
+                    {{ variant.title }} — {{ variant.price | money }}
+                    {%- if variant.available == false %} ({{ 'products.product.sold_out' | t }}){% endif -%}
+                  </option>
+                {%- endfor -%}
+              </select>
+            </div>
+          </noscript>
+        {%- endunless -%}
+
+        <div class="pdp__buy-row">
+          <div class="qty">
+            <button type="button" class="qty__btn" data-qty-minus aria-label="{{ 'products.product.decrease_quantity' | t }}">−</button>
+            <input
+              class="qty__input"
+              type="number"
+              name="quantity"
+              value="1"
+              min="1"
+              inputmode="numeric"
+              aria-label="{{ 'products.product.quantity' | t }}"
+            >
+            <button type="button" class="qty__btn" data-qty-plus aria-label="{{ 'products.product.increase_quantity' | t }}">+</button>
+          </div>
+          <div class="pdp__submit">
+            <button
+              type="submit"
+              name="add"
+              class="btn btn--primary btn--lg btn--full"
+              {% if current_variant.available == false %}disabled{% endif %}
+            >
+              {%- if current_variant.available -%}
+                {{ 'products.product.add_to_cart' | t }}
+              {%- else -%}
+                {{ 'products.product.sold_out' | t }}
+              {%- endif -%}
+            </button>
+          </div>
+        </div>
+      {%- endform -%}
+
+      {%- if section.settings.show_low_stock
+        and current_variant.inventory_management == 'shopify'
+        and current_variant.inventory_quantity > 0
+        and current_variant.inventory_quantity <= section.settings.low_stock_threshold -%}
+        <p class="pdp__stock-note">⚠ {{ 'products.product.low_stock' | t: count: current_variant.inventory_quantity }}</p>
+      {%- endif -%}
+
+      {%- if product.description != blank -%}
+        <div class="pdp__desc rte">{{ product.description }}</div>
+      {%- endif -%}
+
+      {%- if section.blocks.size > 0 -%}
+        <div class="accordion" style="margin-top: 32px;">
+          {%- for block in section.blocks -%}
+            <details class="accordion__item" {% if forloop.first and section.settings.open_first %}open{% endif %} {{ block.shopify_attributes }}>
+              <summary class="accordion__summary">{{ block.settings.title | escape }}</summary>
+              <div class="accordion__content">{{ block.settings.content }}</div>
+            </details>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+<script type="application/json" id="ProductJson">
+  {{ product | json }}
+</script>
+
+{% schema %}
+{
+  "name": "t:sections.main_product.name",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_low_stock",
+      "label": "t:sections.main_product.settings.show_low_stock",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "low_stock_threshold",
+      "label": "t:sections.main_product.settings.low_stock_threshold",
+      "min": 1,
+      "max": 10,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "checkbox",
+      "id": "open_first",
+      "label": "t:sections.main_product.settings.open_first",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "accordion_item",
+      "name": "t:sections.main_product.blocks.accordion_item.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:sections.main_product.blocks.accordion_item.title",
+          "default": "Versand & Rückgabe"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "t:sections.main_product.blocks.accordion_item.content",
+          "default": "<p>Kostenloser Versand ab 75 €. Rückgabe innerhalb von 30 Tagen kostenlos.</p>"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

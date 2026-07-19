@@ -1,0 +1,36 @@
+{% layout none %}
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ 'gift_cards.issued.title' | t: value: gift_card.initial_value | money, shop: shop.name }}</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,300..800;1,400&display=swap">
+  {{ 'base.css' | asset_url | stylesheet_tag }}
+</head>
+<body>
+  <main id="MainContent" role="main" class="container" style="padding-block: 64px; max-width: 560px; text-align: center;">
+    <p style="font-size: 22px; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 48px;">{{ shop.name }}</p>
+    <h1 style="font-size: var(--text-3xl); font-weight: 300; margin-bottom: 16px;">{{ 'gift_cards.issued.subtext' | t }}</h1>
+    <p style="color: var(--text-secondary); margin-bottom: 32px;">
+      {{ 'gift_cards.issued.text' | t: value: gift_card.initial_value | money }}
+    </p>
+
+    {%- if gift_card.expired -%}
+      <p class="notice notice--error">{{ 'gift_cards.issued.expired' | t }}</p>
+    {%- else -%}
+      <div style="background: var(--grad-subtle); padding: 40px 24px; margin-bottom: 32px;">
+        <p class="caps-label" style="margin: 0 0 12px;">{{ 'gift_cards.issued.code_label' | t }}</p>
+        <p style="font-size: var(--text-xl); font-weight: 600; letter-spacing: 0.08em; margin: 0;" id="GiftCardCode">{{ gift_card.code | format_code }}</p>
+        <p style="font-size: 14px; color: var(--text-secondary); margin: 16px 0 0;">
+          {{ 'gift_cards.issued.balance' | t }}: {{ gift_card.balance | money }}
+        </p>
+      </div>
+      <a href="{{ shop.url }}" class="btn btn--primary btn--lg">{{ 'gift_cards.issued.shop_link' | t }}</a>
+    {%- endif -%}
+  </main>
+</body>
+</html>

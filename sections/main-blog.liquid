@@ -1,0 +1,33 @@
+<div class="container" style="padding-top: 48px;">
+  <h1 class="plp-head__title" style="margin-bottom: 40px;">{{ blog.title | escape }}</h1>
+  {%- paginate blog.articles by 9 -%}
+    <ul class="blog-grid" role="list">
+      {%- for article in blog.articles -%}
+        <li>
+          <a class="article-card" href="{{ article.url }}">
+            <div class="article-card__media">
+              {%- if article.image -%}
+                {{ article.image | image_url: width: 800 | image_tag: alt: article.image.alt | default: article.title, loading: 'lazy' }}
+              {%- endif -%}
+            </div>
+            <span class="article-card__date">
+              <time datetime="{{ article.published_at | date: '%Y-%m-%d' }}">{{ article.published_at | date: format: 'abbreviated_date' }}</time>
+            </span>
+            <h2 class="article-card__title">{{ article.title | escape }}</h2>
+            {%- if article.excerpt != blank -%}
+              <p class="article-card__excerpt">{{ article.excerpt | strip_html | truncate: 140 }}</p>
+            {%- endif -%}
+          </a>
+        </li>
+      {%- endfor -%}
+    </ul>
+    {% render 'pagination', paginate: paginate %}
+  {%- endpaginate -%}
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.main_blog.name",
+  "settings": []
+}
+{% endschema %}

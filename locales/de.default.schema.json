@@ -1,0 +1,145 @@
+{
+  "sections": {
+    "header_group": { "name": "Kopfbereich" },
+    "footer_group": { "name": "Fußbereich" },
+    "announcement": {
+      "name": "Ankündigungsleiste",
+      "settings": {
+        "text": "Text",
+        "link": "Link (optional)"
+      }
+    },
+    "header": {
+      "name": "Header",
+      "settings": {
+        "logo": "Logo (optional — sonst Wortmarke)",
+        "menu": "Hauptmenü"
+      }
+    },
+    "footer": {
+      "name": "Footer",
+      "settings": {
+        "tagline": "Kurzbeschreibung",
+        "show_newsletter": "Newsletter-Anmeldung anzeigen"
+      },
+      "blocks": {
+        "link_column": {
+          "name": "Linkspalte",
+          "heading": "Überschrift",
+          "menu": "Menü"
+        }
+      }
+    },
+    "cart_drawer": { "name": "Warenkorb-Drawer" },
+    "hero": {
+      "name": "Hero",
+      "settings": {
+        "eyebrow": "Eyebrow-Zeile",
+        "heading": "Überschrift",
+        "text": "Text",
+        "image": "Bild",
+        "button_label": "Button 1 — Beschriftung",
+        "button_link": "Button 1 — Link",
+        "button_label_2": "Button 2 — Beschriftung",
+        "button_link_2": "Button 2 — Link"
+      }
+    },
+    "featured_collection": {
+      "name": "Vorgestellte Kategorie",
+      "settings": {
+        "heading": "Überschrift",
+        "collection": "Kategorie",
+        "products_to_show": "Anzahl Produkte"
+      }
+    },
+    "value_props": {
+      "name": "Werteversprechen",
+      "settings": { "heading": "Überschrift (optional)" },
+      "blocks": {
+        "item": {
+          "name": "Eintrag",
+          "heading": "Überschrift",
+          "text": "Text"
+        }
+      }
+    },
+    "newsletter": {
+      "name": "Newsletter",
+      "settings": {
+        "heading": "Überschrift",
+        "text": "Text"
+      }
+    },
+    "rich_text": {
+      "name": "Textabschnitt",
+      "settings": {
+        "heading": "Überschrift (optional)",
+        "text": "Text"
+      }
+    },
+    "main_product": {
+      "name": "Produktseite",
+      "settings": {
+        "show_low_stock": "Hinweis bei geringem Bestand anzeigen",
+        "low_stock_threshold": "Schwelle für geringen Bestand",
+        "open_first": "Erstes Akkordeon geöffnet"
+      },
+      "blocks": {
+        "accordion_item": {
+          "name": "Akkordeon-Eintrag",
+          "title": "Titel",
+          "content": "Inhalt"
+        }
+      }
+    },
+    "related_products": {
+      "name": "Passende Produkte",
+      "settings": { "heading": "Überschrift" }
+    },
+    "main_collection": {
+      "name": "Kategorieseite",
+      "settings": {
+        "products_per_page": "Produkte pro Seite",
+        "enable_filtering": "Filter anzeigen"
+      }
+    },
+    "main_cart": {
+      "name": "Warenkorb-Seite",
+      "settings": { "show_note": "Bestellnotiz erlauben" }
+    },
+    "main_search": { "name": "Suchseite" },
+    "main_page": { "name": "Seite" },
+    "contact_form": {
+      "name": "Kontaktformular",
+      "settings": { "heading": "Überschrift" }
+    },
+    "main_blog": { "name": "Blog" },
+    "main_article": { "name": "Blogartikel" },
+    "main_404": { "name": "404-Seite" },
+    "main_password": { "name": "Passwortseite" },
+    "main_list_collections": { "name": "Kategorieübersicht" },
+    "main_login": { "name": "Anmeldung" },
+    "main_register": { "name": "Registrierung" },
+    "main_account": { "name": "Kundenkonto" },
+    "main_order": { "name": "Bestelldetails" },
+    "main_addresses": { "name": "Adressen" },
+    "main_reset_password": { "name": "Passwort zurücksetzen" },
+    "main_activate_account": { "name": "Konto aktivieren" }
+  },
+  "settings_schema": {
+    "cart": {
+      "name": "Warenkorb",
+      "settings": {
+        "cart_type": {
+          "label": "Warenkorb-Verhalten",
+          "drawer": "Drawer (Seitenleiste)",
+          "page": "Eigene Seite"
+        },
+        "free_shipping_threshold": {
+          "label": "Schwelle für kostenlosen Versand (€)",
+          "info": "0 = Hinweis deaktivieren. Muss zu deinen Versandeinstellungen passen."
+        }
+      }
+    }
+  }
+}

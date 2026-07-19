@@ -1,0 +1,47 @@
+<div class="container" style="padding-top: 64px;">
+  <div class="auth-card">
+    <h1>{{ 'customer.activate_account.title' | t }}</h1>
+    <p class="auth-card__hint">{{ 'customer.activate_account.hint' | t }}</p>
+
+    {%- form 'activate_customer_password' -%}
+      {%- if form.errors -%}
+        <div class="notice notice--error" role="alert" tabindex="-1" autofocus>
+          {{ form.errors | default_errors }}
+        </div>
+      {%- endif -%}
+      <div class="field">
+        <label class="field__label" for="ActivatePassword">{{ 'customer.activate_account.password' | t }}</label>
+        <input
+          class="field__input"
+          type="password"
+          id="ActivatePassword"
+          name="customer[password]"
+          required
+          autocomplete="new-password"
+        >
+      </div>
+      <div class="field">
+        <label class="field__label" for="ActivatePasswordConfirm">{{ 'customer.activate_account.password_confirm' | t }}</label>
+        <input
+          class="field__input"
+          type="password"
+          id="ActivatePasswordConfirm"
+          name="customer[password_confirmation]"
+          required
+          autocomplete="new-password"
+        >
+      </div>
+      <div style="display: flex; gap: 12px;">
+        <button type="submit" class="btn btn--primary btn--lg" style="flex: 1;">{{ 'customer.activate_account.submit' | t }}</button>
+        <button type="submit" name="decline" class="btn btn--ghost">{{ 'customer.activate_account.decline' | t }}</button>
+      </div>
+    {%- endform -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.main_activate_account.name",
+  "settings": []
+}
+{% endschema %}

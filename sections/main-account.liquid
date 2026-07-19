@@ -1,0 +1,54 @@
+<div class="container account-layout" style="padding-top: 48px;">
+  <div class="section-head">
+    <h1 class="plp-head__title">{{ 'customer.account.title' | t }}</h1>
+    <a class="section-head__link" href="{{ routes.account_logout_url }}" data-no-instant>{{ 'customer.account.log_out' | t }}</a>
+  </div>
+  <p style="color: var(--text-secondary); margin-bottom: 48px;">
+    {{ 'customer.account.welcome' | t: name: customer.first_name | default: customer.email }}
+  </p>
+
+  <h2 style="font-size: var(--text-xl); margin-bottom: 20px;">{{ 'customer.orders.title' | t }}</h2>
+  {%- paginate customer.orders by 10 -%}
+    {%- if customer.orders.size > 0 -%}
+      <table class="data-table">
+        <caption class="visually-hidden">{{ 'customer.orders.title' | t }}</caption>
+        <thead>
+          <tr>
+            <th scope="col">{{ 'customer.orders.order_number' | t }}</th>
+            <th scope="col">{{ 'customer.orders.date' | t }}</th>
+            <th scope="col">{{ 'customer.orders.payment_status' | t }}</th>
+            <th scope="col">{{ 'customer.orders.fulfillment_status' | t }}</th>
+            <th scope="col">{{ 'customer.orders.total' | t }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {%- for order in customer.orders -%}
+            <tr>
+              <td><a href="{{ order.customer_url }}">{{ order.name }}</a></td>
+              <td><time datetime="{{ order.created_at | date: '%Y-%m-%d' }}">{{ order.created_at | date: format: 'abbreviated_date' }}</time></td>
+              <td>{{ order.financial_status_label }}</td>
+              <td>{{ order.fulfillment_status_label }}</td>
+              <td>{{ order.total_price | money }}</td>
+            </tr>
+          {%- endfor -%}
+        </tbody>
+      </table>
+    {%- else -%}
+      <p style="color: var(--text-secondary);">{{ 'customer.orders.none' | t }}</p>
+    {%- endif -%}
+    {% render 'pagination', paginate: paginate %}
+  {%- endpaginate -%}
+
+  <h2 style="font-size: var(--text-xl); margin: 48px 0 20px;">{{ 'customer.account.details' | t }}</h2>
+  <div class="address-card" style="max-width: 360px;">
+    {{ customer.default_address | format_address }}
+    <a href="{{ routes.account_addresses_url }}" class="btn btn--secondary btn--sm" style="margin-top: 16px;">{{ 'customer.account.view_addresses' | t: count: customer.addresses_count }}</a>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.main_account.name",
+  "settings": []
+}
+{% endschema %}

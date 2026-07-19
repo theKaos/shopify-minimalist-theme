@@ -1,0 +1,30 @@
+<div class="container" style="padding-top: 48px;">
+  <h1 class="plp-head__title" style="margin-bottom: 40px;">{{ 'collections.general.all_collections' | t }}</h1>
+  {%- paginate collections by 12 -%}
+    <ul class="blog-grid" role="list">
+      {%- for collection in collections -%}
+        <li>
+          <a class="article-card" href="{{ collection.url }}">
+            <div class="article-card__media">
+              {%- if collection.featured_image -%}
+                {{ collection.featured_image | image_url: width: 800 | image_tag: alt: collection.featured_image.alt | default: collection.title, loading: 'lazy' }}
+              {%- else -%}
+                <div class="media-placeholder" aria-hidden="true">{{ collection.title | escape }}</div>
+              {%- endif -%}
+            </div>
+            <h2 class="article-card__title">{{ collection.title | escape }}</h2>
+            <p class="article-card__excerpt">{{ 'collections.general.items_count' | t: count: collection.products_count }}</p>
+          </a>
+        </li>
+      {%- endfor -%}
+    </ul>
+    {% render 'pagination', paginate: paginate %}
+  {%- endpaginate -%}
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.main_list_collections.name",
+  "settings": []
+}
+{% endschema %}

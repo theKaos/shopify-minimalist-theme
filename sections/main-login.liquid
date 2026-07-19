@@ -1,0 +1,74 @@
+<div class="container" style="padding-top: 64px;">
+  <div class="auth-card">
+    <h1>{{ 'customer.login.title' | t }}</h1>
+    <p class="auth-card__hint">{{ 'customer.login.hint' | t }}</p>
+
+    {%- form 'customer_login', novalidate: 'novalidate' -%}
+      {%- if form.errors -%}
+        <div class="notice notice--error" role="alert" tabindex="-1" autofocus>
+          {{ form.errors | default_errors }}
+        </div>
+      {%- endif -%}
+      <div class="field">
+        <label class="field__label" for="LoginEmail">{{ 'customer.general.email' | t }}</label>
+        <input
+          class="field__input"
+          type="email"
+          id="LoginEmail"
+          name="customer[email]"
+          required
+          autocomplete="email"
+        >
+      </div>
+      <div class="field">
+        <label class="field__label" for="LoginPassword">{{ 'customer.general.password' | t }}</label>
+        <input
+          class="field__input"
+          type="password"
+          id="LoginPassword"
+          name="customer[password]"
+          required
+          autocomplete="current-password"
+        >
+      </div>
+      <button type="submit" class="btn btn--primary btn--lg btn--full">{{ 'customer.login.submit' | t }}</button>
+    {%- endform -%}
+
+    <div class="auth-card__links">
+      <a href="#recover">{{ 'customer.login.forgot_password' | t }}</a>
+      <a href="{{ routes.account_register_url }}">{{ 'customer.login.create_account' | t }}</a>
+    </div>
+  </div>
+
+  <div class="auth-card" id="recover" style="margin-top: 64px;">
+    <h2 style="font-size: var(--text-xl); margin-bottom: 8px;">{{ 'customer.recover.title' | t }}</h2>
+    <p class="auth-card__hint">{{ 'customer.recover.hint' | t }}</p>
+    {%- form 'recover_customer_password' -%}
+      {%- if form.posted_successfully? -%}
+        <p class="notice notice--success" role="status">{{ 'customer.recover.success' | t }}</p>
+      {%- endif -%}
+      {%- if form.errors -%}
+        <div class="notice notice--error" role="alert">{{ form.errors | default_errors }}</div>
+      {%- endif -%}
+      <div class="field">
+        <label class="field__label" for="RecoverEmail">{{ 'customer.general.email' | t }}</label>
+        <input
+          class="field__input"
+          type="email"
+          id="RecoverEmail"
+          name="email"
+          required
+          autocomplete="email"
+        >
+      </div>
+      <button type="submit" class="btn btn--secondary btn--full">{{ 'customer.recover.submit' | t }}</button>
+    {%- endform -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.main_login.name",
+  "settings": []
+}
+{% endschema %}

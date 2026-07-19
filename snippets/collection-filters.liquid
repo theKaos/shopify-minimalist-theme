@@ -1,0 +1,103 @@
+{%- comment -%}
+  Storefront-Filter (Shopify Search & Discovery kompatibel).
+  Ohne JS: „Anwenden"-Button; mit JS: Auto-Submit bei Änderung.
+  Parameter: results (collection oder search), form_id
+{%- endcomment -%}
+<form id="{{ form_id }}" data-filter-form>
+  {%- if results.current_type != blank or results.current_vendor != blank -%}
+    <input type="hidden" name="q" value="{{ results.current_vendor }}{{ results.current_type }}">
+  {%- endif -%}
+  {%- if results.terms -%}
+    <input type="hidden" name="q" value="{{ results.terms | escape }}">
+  {%- endif -%}
+  {%- if results.sort_by != blank -%}
+    <input type="hidden" name="sort_by" value="{{ results.sort_by }}">
+  {%- endif -%}
+
+  <h2 class="caps-label" style="margin: 0 0 4px;">{{ 'collections.filtering.title' | t }}</h2>
+
+  {%- liquid
+    assign active_count = 0
+    for filter in results.filters
+      assign active_count = active_count | plus: filter.active_values.size
+    endfor
+  -%}
+  {%- if active_count > 0 -%}
+    <ul class="active-filters">
+      {%- for filter in results.filters -%}
+        {%- for value in filter.active_values -%}
+          <li>
+            <a class="tag tag--active" href="{{ value.url_to_remove }}">
+              {{ filter.label | escape }}: {{ value.label | escape }}
+              <span aria-hidden="true">×</span>
+              <span class="visually-hidden">{{ 'collections.filtering.remove_filter' | t }}</span>
+            </a>
+          </li>
+        {%- endfor -%}
+      {%- endfor -%}
+      <li>
+        <a class="tag" href="{{ results.url }}">{{ 'collections.filtering.clear_all' | t }}</a>
+      </li>
+    </ul>
+  {%- endif -%}
+
+  {%- for filter in results.filters -%}
+    <details {% if filter.active_values.size > 0 or forloop.first %}open{% endif %}>
+      <summary>{{ filter.label | escape }}</summary>
+      <div class="plp-filters__group">
+        {%- case filter.type -%}
+          {%- when 'boolean', 'list' -%}
+            {%- for value in filter.values -%}
+              <label class="check">
+                <span class="check__box">
+                  <input
+                    type="checkbox"
+                    name="{{ value.param_name }}"
+                    value="{{ value.value }}"
+                    {% if value.active %}checked{% endif %}
+                    {% if value.count == 0 and value.active == false %}disabled{% endif %}
+                  >
+                  <span class="check__mark" aria-hidden="true"></span>
+                </span>
+                {{ value.label | escape }} ({{ value.count }})
+              </label>
+            {%- endfor -%}
+          {%- when 'price_range' -%}
+            <div class="field">
+              <label class="field__label" for="{{ form_id }}-price-min">{{ 'collections.filtering.price_from' | t }}</label>
+              <input
+                class="field__input"
+                type="number"
+                id="{{ form_id }}-price-min"
+                name="{{ filter.min_value.param_name }}"
+                value="{{ filter.min_value.value | default: '' | money_without_currency | replace: ',', '.' }}"
+                min="0"
+                inputmode="decimal"
+                placeholder="0"
+              >
+            </div>
+            <div class="field">
+              <label class="field__label" for="{{ form_id }}-price-max">{{ 'collections.filtering.price_to' | t }}</label>
+              <input
+                class="field__input"
+                type="number"
+                id="{{ form_id }}-price-max"
+                name="{{ filter.max_value.param_name }}"
+                value="{{ filter.max_value.value | default: '' | money_without_currency | replace: ',', '.' }}"
+                min="0"
+                inputmode="decimal"
+                placeholder="{{ filter.range_max | money_without_currency }}"
+              >
+            </div>
+        {%- endcase -%}
+      </div>
+    </details>
+  {%- endfor -%}
+
+  <noscript>
+    <div style="margin-top: 16px;">
+      <button type="submit" class="btn btn--secondary btn--full">{{ 'collections.filtering.apply' | t }}</button>
+    </div>
+  </noscript>
+  <button type="submit" class="visually-hidden">{{ 'collections.filtering.apply' | t }}</button>
+</form>

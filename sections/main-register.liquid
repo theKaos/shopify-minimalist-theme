@@ -1,0 +1,68 @@
+<div class="container" style="padding-top: 64px;">
+  <div class="auth-card">
+    <h1>{{ 'customer.register.title' | t }}</h1>
+    <p class="auth-card__hint">{{ 'customer.register.hint' | t }}</p>
+
+    {%- form 'create_customer', novalidate: 'novalidate' -%}
+      {%- if form.errors -%}
+        <div class="notice notice--error" role="alert" tabindex="-1" autofocus>
+          {{ form.errors | default_errors }}
+        </div>
+      {%- endif -%}
+      <div class="field">
+        <label class="field__label" for="RegisterFirstName">{{ 'customer.general.first_name' | t }}</label>
+        <input
+          class="field__input"
+          type="text"
+          id="RegisterFirstName"
+          name="customer[first_name]"
+          autocomplete="given-name"
+        >
+      </div>
+      <div class="field">
+        <label class="field__label" for="RegisterLastName">{{ 'customer.general.last_name' | t }}</label>
+        <input
+          class="field__input"
+          type="text"
+          id="RegisterLastName"
+          name="customer[last_name]"
+          autocomplete="family-name"
+        >
+      </div>
+      <div class="field">
+        <label class="field__label" for="RegisterEmail">{{ 'customer.general.email' | t }}</label>
+        <input
+          class="field__input"
+          type="email"
+          id="RegisterEmail"
+          name="customer[email]"
+          required
+          autocomplete="email"
+        >
+      </div>
+      <div class="field">
+        <label class="field__label" for="RegisterPassword">{{ 'customer.general.password' | t }}</label>
+        <input
+          class="field__input"
+          type="password"
+          id="RegisterPassword"
+          name="customer[password]"
+          required
+          autocomplete="new-password"
+        >
+      </div>
+      <button type="submit" class="btn btn--primary btn--lg btn--full">{{ 'customer.register.submit' | t }}</button>
+    {%- endform -%}
+
+    <div class="auth-card__links">
+      <a href="{{ routes.account_login_url }}">{{ 'customer.register.have_account' | t }}</a>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.main_register.name",
+  "settings": []
+}
+{% endschema %}

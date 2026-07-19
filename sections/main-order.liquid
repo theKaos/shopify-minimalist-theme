@@ -1,0 +1,85 @@
+<div class="container account-layout" style="padding-top: 48px;">
+  <div class="section-head">
+    <h1 class="plp-head__title" style="font-size: var(--text-2xl);">{{ 'customer.order.title' | t: name: order.name }}</h1>
+    <a class="section-head__link" href="{{ routes.account_url }}">{{ 'customer.order.back' | t }}</a>
+  </div>
+  <p style="color: var(--text-secondary); margin-bottom: 40px;">
+    {{ 'customer.order.placed_on' | t }}
+    <time datetime="{{ order.created_at | date: '%Y-%m-%d' }}">{{ order.created_at | date: format: 'abbreviated_date' }}</time>
+  </p>
+
+  {%- if order.cancelled -%}
+    <p class="notice notice--info">{{ 'customer.order.cancelled' | t }}</p>
+  {%- endif -%}
+
+  <table class="data-table">
+    <caption class="visually-hidden">{{ 'customer.order.items' | t }}</caption>
+    <thead>
+      <tr>
+        <th scope="col">{{ 'customer.order.product' | t }}</th>
+        <th scope="col">{{ 'customer.order.price' | t }}</th>
+        <th scope="col">{{ 'customer.order.quantity' | t }}</th>
+        <th scope="col">{{ 'customer.order.total' | t }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {%- for line_item in order.line_items -%}
+        <tr>
+          <td>
+            {{ line_item.title | escape }}
+            {%- if line_item.variant.title != 'Default Title' -%}
+              <br><span style="color: var(--text-secondary); font-size: 13px;">{{ line_item.variant.title | escape }}</span>
+            {%- endif -%}
+          </td>
+          <td>{{ line_item.original_price | money }}</td>
+          <td>{{ line_item.quantity }}</td>
+          <td>{{ line_item.final_line_price | money }}</td>
+        </tr>
+      {%- endfor -%}
+    </tbody>
+    <tfoot>
+      <tr>
+        <td colspan="3">{{ 'customer.order.subtotal' | t }}</td>
+        <td>{{ order.line_items_subtotal_price | money }}</td>
+      </tr>
+      {%- for shipping_method in order.shipping_methods -%}
+        <tr>
+          <td colspan="3">{{ 'customer.order.shipping' | t }} ({{ shipping_method.title | escape }})</td>
+          <td>{{ shipping_method.price | money }}</td>
+        </tr>
+      {%- endfor -%}
+      {%- for tax_line in order.tax_lines -%}
+        <tr>
+          <td colspan="3">{{ 'customer.order.tax' | t }} ({{ tax_line.title | escape }} {{ tax_line.rate | times: 100 | round }} %)</td>
+          <td>{{ tax_line.price | money }}</td>
+        </tr>
+      {%- endfor -%}
+      <tr>
+        <td colspan="3" style="font-weight: 600;">{{ 'customer.order.total' | t }}</td>
+        <td style="font-weight: 600;">{{ order.total_price | money }}</td>
+      </tr>
+    </tfoot>
+  </table>
+
+  <div class="address-grid" style="margin-top: 48px;">
+    {%- if order.billing_address -%}
+      <div class="address-card">
+        <h2 style="font-size: var(--text-base); font-weight: 600; margin-bottom: 12px;">{{ 'customer.order.billing_address' | t }}</h2>
+        {{ order.billing_address | format_address }}
+      </div>
+    {%- endif -%}
+    {%- if order.shipping_address -%}
+      <div class="address-card">
+        <h2 style="font-size: var(--text-base); font-weight: 600; margin-bottom: 12px;">{{ 'customer.order.shipping_address' | t }}</h2>
+        {{ order.shipping_address | format_address }}
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.main_order.name",
+  "settings": []
+}
+{% endschema %}

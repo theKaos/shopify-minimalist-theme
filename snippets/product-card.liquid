@@ -1,0 +1,46 @@
+{%- comment -%}
+  Produktkarte nach Design-System „ProductCard".
+  Parameter: card_product (Produktobjekt), lazy (bool)
+{%- endcomment -%}
+{%- liquid
+  assign lazy_setting = 'lazy'
+  if lazy == false
+    assign lazy_setting = 'eager'
+  endif
+-%}
+<a href="{{ card_product.url }}" class="product-card">
+  <div class="product-card__media">
+    {%- if card_product.featured_media -%}
+      {{ card_product.featured_media
+        | image_url: width: 900
+        | image_tag:
+          widths: '360, 540, 720, 900',
+          sizes: '(max-width: 559px) 50vw, (max-width: 989px) 45vw, 25vw',
+          alt: card_product.featured_media.alt | default: card_product.title,
+          loading: lazy_setting
+      }}
+    {%- else -%}
+      <div class="product-card__placeholder" aria-hidden="true">{{ 'products.product.no_image' | t }}</div>
+    {%- endif -%}
+    {%- liquid
+      assign show_sale = false
+      if card_product.compare_at_price > card_product.price
+        assign show_sale = true
+      endif
+    -%}
+    {%- if card_product.available == false -%}
+      <span class="product-card__badge"><span class="badge badge--soldout">{{ 'products.product.sold_out' | t }}</span></span>
+    {%- elsif show_sale -%}
+      <span class="product-card__badge"><span class="badge badge--sale">{{ 'products.product.on_sale' | t }}</span></span>
+    {%- endif -%}
+  </div>
+  <div class="product-card__info">
+    <span class="product-card__title">{{ card_product.title | escape }}</span>
+    {%- if card_product.metafields.custom.card_meta != blank -%}
+      <span class="product-card__meta">{{ card_product.metafields.custom.card_meta }}</span>
+    {%- elsif card_product.vendor != blank and card_product.vendor != shop.name -%}
+      <span class="product-card__meta">{{ card_product.vendor | escape }}</span>
+    {%- endif -%}
+    {% render 'price', product: card_product, size: 'sm' %}
+  </div>
+</a>

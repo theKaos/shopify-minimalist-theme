@@ -1,0 +1,15 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "acc1": { "type": "accordion_item", "settings": { "title": "Material & Pflege", "content": "<p>Beschreibe hier Material und Pflegehinweise.</p>" } },
+        "acc2": { "type": "accordion_item", "settings": { "title": "Versand & Rückgabe", "content": "<p>Kostenloser Versand ab 75 €. Rückgabe innerhalb von 30 Tagen kostenlos.</p>" } }
+      },
+      "block_order": ["acc1", "acc2"],
+      "settings": {}
+    },
+    "related": { "type": "related-products", "settings": {} }
+  },
+  "order": ["main", "related"]
+}

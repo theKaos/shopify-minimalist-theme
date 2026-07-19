@@ -1,0 +1,61 @@
+<section class="section">
+  <div class="container">
+    {%- if section.settings.heading != blank -%}
+      <div class="section-head">
+        <h2 class="section-head__title">{{ section.settings.heading | escape }}</h2>
+      </div>
+    {%- endif -%}
+    <div class="value-props">
+      {%- for block in section.blocks -%}
+        <div class="value-props__item" {{ block.shopify_attributes }}>
+          <h3>{{ block.settings.heading | escape }}</h3>
+          <p>{{ block.settings.text | escape }}</p>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.value_props.name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.value_props.settings.heading"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "t:sections.value_props.blocks.item.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "t:sections.value_props.blocks.item.heading",
+          "default": "Faire Produktion"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "t:sections.value_props.blocks.item.text",
+          "default": "Zertifizierte Partnerbetriebe in Europa."
+        }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [
+    {
+      "name": "t:sections.value_props.name",
+      "blocks": [
+        { "type": "item", "settings": { "heading": "Faire Produktion", "text": "Zertifizierte Partnerbetriebe in Europa." } },
+        { "type": "item", "settings": { "heading": "Langlebige Materialien", "text": "GOTS-zertifizierte Naturfasern." } },
+        { "type": "item", "settings": { "heading": "Kostenlose Rückgabe", "text": "30 Tage, ohne Wenn und Aber." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

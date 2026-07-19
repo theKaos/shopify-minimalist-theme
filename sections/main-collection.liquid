@@ -1,0 +1,101 @@
+<div class="container" style="padding-top: 32px;">
+  {% render 'breadcrumbs' %}
+
+  {%- paginate collection.products by section.settings.products_per_page -%}
+    <div class="plp-head">
+      <div>
+        <h1 class="plp-head__title">{{ collection.title | escape }}</h1>
+        <p class="plp-head__count">{{ 'collections.general.items_count' | t: count: collection.products_count }}</p>
+      </div>
+      <div class="plp-head__sort select-wrap">
+        <label class="field__label" for="SortBy" style="display: block; margin-bottom: 6px;">{{ 'collections.sorting.title' | t }}</label>
+        <select id="SortBy" class="field__select" data-sort-select>
+          {%- assign current_sort = collection.sort_by | default: collection.default_sort_by -%}
+          {%- for option in collection.sort_options -%}
+            <option value="{{ option.value }}" {% if option.value == current_sort %}selected{% endif %}>{{ option.name }}</option>
+          {%- endfor -%}
+        </select>
+      </div>
+    </div>
+
+    {%- if collection.description != blank and paginate.current_page == 1 -%}
+      <div class="rte" style="max-width: 720px; margin-bottom: 32px; color: var(--text-secondary);">
+        {{ collection.description }}
+      </div>
+    {%- endif -%}
+
+    <div class="plp-toolbar-mobile">
+      {%- if section.settings.enable_filtering -%}
+        <button type="button" class="btn btn--secondary" data-dialog-open="FilterDrawer" aria-haspopup="dialog">
+          {{ 'collections.filtering.title' | t }}
+        </button>
+      {%- endif -%}
+    </div>
+
+    <div class="plp-layout">
+      {%- if section.settings.enable_filtering -%}
+        <div class="plp-filters plp-filters--desktop">
+          {% render 'collection-filters', results: collection, form_id: 'FilterFormDesktop' %}
+        </div>
+      {%- else -%}
+        <div></div>
+      {%- endif -%}
+
+      <div>
+        {%- if collection.products.size == 0 -%}
+          <p style="color: var(--text-secondary); padding: 48px 0;">{{ 'collections.general.empty' | t }}</p>
+        {%- else -%}
+          <ul class="product-grid product-grid--3" role="list">
+            {%- for product in collection.products -%}
+              <li>
+                {%- liquid
+                  assign is_lazy = true
+                  if forloop.index <= 3
+                    assign is_lazy = false
+                  endif
+                -%}
+                {% render 'product-card', card_product: product, lazy: is_lazy %}
+              </li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+        {% render 'pagination', paginate: paginate %}
+      </div>
+    </div>
+  {%- endpaginate -%}
+</div>
+
+{%- if section.settings.enable_filtering -%}
+  <dialog id="FilterDrawer" class="drawer drawer--left" aria-label="{{ 'collections.filtering.title' | t }}">
+    <div class="drawer__header">
+      <h2 class="drawer__title">{{ 'collections.filtering.title' | t }}</h2>
+      <button type="button" class="icon-btn" data-dialog-close aria-label="{{ 'accessibility.close' | t }}">×</button>
+    </div>
+    <div class="drawer__body" style="padding-block: 16px;">
+      {% render 'collection-filters', results: collection, form_id: 'FilterFormMobile' %}
+    </div>
+  </dialog>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.main_collection.name",
+  "settings": [
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "label": "t:sections.main_collection.settings.products_per_page",
+      "min": 6,
+      "max": 48,
+      "step": 3,
+      "default": 24
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_filtering",
+      "label": "t:sections.main_collection.settings.enable_filtering",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

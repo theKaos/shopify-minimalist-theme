@@ -1,0 +1,145 @@
+{
+  "sections": {
+    "header_group": { "name": "Header group" },
+    "footer_group": { "name": "Footer group" },
+    "announcement": {
+      "name": "Announcement bar",
+      "settings": {
+        "text": "Text",
+        "link": "Link (optional)"
+      }
+    },
+    "header": {
+      "name": "Header",
+      "settings": {
+        "logo": "Logo (optional — wordmark otherwise)",
+        "menu": "Main menu"
+      }
+    },
+    "footer": {
+      "name": "Footer",
+      "settings": {
+        "tagline": "Tagline",
+        "show_newsletter": "Show newsletter signup"
+      },
+      "blocks": {
+        "link_column": {
+          "name": "Link column",
+          "heading": "Heading",
+          "menu": "Menu"
+        }
+      }
+    },
+    "cart_drawer": { "name": "Cart drawer" },
+    "hero": {
+      "name": "Hero",
+      "settings": {
+        "eyebrow": "Eyebrow line",
+        "heading": "Heading",
+        "text": "Text",
+        "image": "Image",
+        "button_label": "Button 1 — label",
+        "button_link": "Button 1 — link",
+        "button_label_2": "Button 2 — label",
+        "button_link_2": "Button 2 — link"
+      }
+    },
+    "featured_collection": {
+      "name": "Featured collection",
+      "settings": {
+        "heading": "Heading",
+        "collection": "Collection",
+        "products_to_show": "Number of products"
+      }
+    },
+    "value_props": {
+      "name": "Value propositions",
+      "settings": { "heading": "Heading (optional)" },
+      "blocks": {
+        "item": {
+          "name": "Item",
+          "heading": "Heading",
+          "text": "Text"
+        }
+      }
+    },
+    "newsletter": {
+      "name": "Newsletter",
+      "settings": {
+        "heading": "Heading",
+        "text": "Text"
+      }
+    },
+    "rich_text": {
+      "name": "Rich text",
+      "settings": {
+        "heading": "Heading (optional)",
+        "text": "Text"
+      }
+    },
+    "main_product": {
+      "name": "Product page",
+      "settings": {
+        "show_low_stock": "Show low stock notice",
+        "low_stock_threshold": "Low stock threshold",
+        "open_first": "Open first accordion item"
+      },
+      "blocks": {
+        "accordion_item": {
+          "name": "Accordion item",
+          "title": "Title",
+          "content": "Content"
+        }
+      }
+    },
+    "related_products": {
+      "name": "Related products",
+      "settings": { "heading": "Heading" }
+    },
+    "main_collection": {
+      "name": "Collection page",
+      "settings": {
+        "products_per_page": "Products per page",
+        "enable_filtering": "Show filters"
+      }
+    },
+    "main_cart": {
+      "name": "Cart page",
+      "settings": { "show_note": "Allow order note" }
+    },
+    "main_search": { "name": "Search page" },
+    "main_page": { "name": "Page" },
+    "contact_form": {
+      "name": "Contact form",
+      "settings": { "heading": "Heading" }
+    },
+    "main_blog": { "name": "Blog" },
+    "main_article": { "name": "Blog article" },
+    "main_404": { "name": "404 page" },
+    "main_password": { "name": "Password page" },
+    "main_list_collections": { "name": "Collections list" },
+    "main_login": { "name": "Login" },
+    "main_register": { "name": "Registration" },
+    "main_account": { "name": "Customer account" },
+    "main_order": { "name": "Order details" },
+    "main_addresses": { "name": "Addresses" },
+    "main_reset_password": { "name": "Reset password" },
+    "main_activate_account": { "name": "Activate account" }
+  },
+  "settings_schema": {
+    "cart": {
+      "name": "Cart",
+      "settings": {
+        "cart_type": {
+          "label": "Cart behaviour",
+          "drawer": "Drawer (side panel)",
+          "page": "Separate page"
+        },
+        "free_shipping_threshold": {
+          "label": "Free shipping threshold (€)",
+          "info": "0 = disable the notice. Must match your shipping settings."
+        }
+      }
+    }
+  }
+}
