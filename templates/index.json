@@ -1,18 +1,81 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
-    "hero": { "type": "hero", "settings": {} },
-    "featured": { "type": "featured-collection", "settings": {} },
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "eyebrow": "Kollektion Herbst 2026",
+        "heading": "Weniger, aber besser.",
+        "text": "Zeitlose Essentials aus zertifizierten Materialien — für einen Kleiderschrank, der bleibt.",
+        "image": "shopify://shop_images/Main.jpg",
+        "button_label": "Jetzt entdecken",
+        "button_link": "",
+        "button_label_2": "Neuheiten",
+        "button_link_2": ""
+      }
+    },
+    "featured": {
+      "type": "featured-collection",
+      "settings": {
+        "heading": "Neu eingetroffen",
+        "collection": "automated-collection",
+        "products_to_show": 4
+      }
+    },
     "values": {
       "type": "value-props",
       "blocks": {
-        "v1": { "type": "item", "settings": { "heading": "Faire Produktion", "text": "Zertifizierte Partnerbetriebe in Europa." } },
-        "v2": { "type": "item", "settings": { "heading": "Langlebige Materialien", "text": "GOTS-zertifizierte Naturfasern." } },
-        "v3": { "type": "item", "settings": { "heading": "Kostenlose Rückgabe", "text": "30 Tage, ohne Wenn und Aber." } }
+        "v1": {
+          "type": "item",
+          "settings": {
+            "heading": "Faire Produktion",
+            "text": "Zertifizierte Partnerbetriebe in Europa."
+          }
+        },
+        "v2": {
+          "type": "item",
+          "settings": {
+            "heading": "Langlebige Materialien",
+            "text": "GOTS-zertifizierte Naturfasern."
+          }
+        },
+        "v3": {
+          "type": "item",
+          "settings": {
+            "heading": "Kostenlose Rückgabe",
+            "text": "30 Tage, ohne Wenn und Aber."
+          }
+        }
       },
-      "block_order": ["v1", "v2", "v3"],
-      "settings": {}
+      "block_order": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "settings": {
+        "heading": ""
+      }
     },
-    "newsletter": { "type": "newsletter", "settings": {} }
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "Bleib auf dem Laufenden",
+        "text": "Neuheiten und Einblicke — etwa einmal im Monat. Kein Spam."
+      }
+    }
   },
-  "order": ["hero", "featured", "values", "newsletter"]
+  "order": [
+    "hero",
+    "featured",
+    "values",
+    "newsletter"
+  ]
 }
