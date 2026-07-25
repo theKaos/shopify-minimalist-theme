@@ -203,9 +203,18 @@
     --hit-target: 44px;
   }
 
+  /* Sticky Footer: body ist eine Flex-Spalte über mindestens volle
+     Viewport-Höhe, #MainContent wächst in den freien Raum.
+     Dadurch sitzt .site-footer auch bei kurzem Inhalt unten. */
   body {
-    @apply font-sans text-base text-primary bg-gray-50 antialiased;
+    @apply flex flex-col font-sans text-base text-primary bg-gray-50 antialiased;
+    min-height: 100vh;
+    min-height: 100dvh;
     line-height: var(--leading-normal);
+  }
+
+  #MainContent {
+    flex: 1 0 auto;
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -358,13 +367,17 @@
   .field__message--error { color: var(--status-error); }
   .field__message--error::before { content: "⚠ "; }
 
+  /* Der Pfeil hängt am <select> selbst (Hintergrundbild), nicht am Wrapper:
+     .select-wrap enthält auch das <label>, ein zentriertes ::after würde sonst
+     auf der Mitte von Label+Select landen statt auf der Mitte des Selects. */
   .select-wrap { @apply relative; }
-  .select-wrap .field__select { @apply cursor-pointer appearance-none pr-10; }
-  .select-wrap::after {
-    content: "▾";
-    @apply pointer-events-none absolute top-1/2 -translate-y-1/2 text-xs text-primary;
-    right: 14px;
+  .select-wrap .field__select {
+    @apply cursor-pointer appearance-none bg-no-repeat pr-10;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%231A1A18' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-position: right 14px center;
+    background-size: 16px 16px;
   }
+  .select-wrap .field__select::-ms-expand { display: none; }
 
   /* Checkbox */
   .check {

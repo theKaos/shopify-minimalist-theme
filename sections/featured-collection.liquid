@@ -1,17 +1,30 @@
+{%- liquid
+  assign limit = section.settings.products_to_show
+
+  comment
+    Ist im Theme-Editor keine Kategorie zugewiesen, fällt die Section auf
+    „Alle Produkte" zurück. So sind die Karten auch out of the box echte
+    Links auf echte Produkte. Reine Platzhalter gibt es nur noch, wenn der
+    Shop überhaupt keine Produkte hat — die können nirgendwo hin verlinken.
+  endcomment
+  assign featured = section.settings.collection
+  if featured == blank
+    assign featured = collections.all
+  endif
+-%}
 <section class="section">
   <div class="container">
     <div class="section-head">
       <h2 class="section-head__title">{{ section.settings.heading | escape }}</h2>
-      {%- if section.settings.collection != blank -%}
-        <a class="section-head__link" href="{{ section.settings.collection.url }}">
+      {%- if featured.products_count > 0 -%}
+        <a class="section-head__link" href="{{ featured.url }}">
           {{ 'sections.featured_collection.view_all' | t }} <span aria-hidden="true">→</span>
         </a>
       {%- endif -%}
     </div>
     <ul class="product-grid" role="list">
-      {%- assign limit = section.settings.products_to_show -%}
-      {%- if section.settings.collection != blank -%}
-        {%- for product in section.settings.collection.products limit: limit -%}
+      {%- if featured.products_count > 0 -%}
+        {%- for product in featured.products limit: limit -%}
           <li>{% render 'product-card', card_product: product %}</li>
         {%- endfor -%}
       {%- else -%}

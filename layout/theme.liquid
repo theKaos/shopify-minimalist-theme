@@ -18,14 +18,7 @@
 
   <link rel="canonical" href="{{ canonical_url }}">
 
-  {%- comment -%}
-    Hanken Grotesk per Google Fonts (Vorgabe Design-System).
-    DSGVO-Hinweis: für den EU-Betrieb Font besser lokal hosten —
-    siehe README.md, Abschnitt „Schrift lokal hosten".
-  {%- endcomment -%}
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,300..800;1,400&display=swap">
+  {% render 'font-face' %}
 
   {%- comment -%} Build-Ausgabe von Vite + Tailwind v4 (Quelle: src/main.css) {%- endcomment -%}
   {{ 'theme.css' | asset_url | stylesheet_tag }}

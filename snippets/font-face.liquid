@@ -1,0 +1,60 @@
+{%- comment -%}
+  Hanken Grotesk lokal aus assets/ — keine Verbindung zu Google-Servern
+  (DSGVO, vgl. LG München I, 3 O 17493/20).
+
+  Bewusst als Inline-<style> statt als eigene CSS-Datei: die Font-URLs
+  müssen über {{ … | asset_url }} laufen (Shopify-CDN inkl. Version), und
+  ein zusätzliches Stylesheet wäre ein weiterer render-blockierender
+  Request. Wird von theme.liquid, password.liquid und gift_card.liquid
+  eingebunden — Änderungen also nur hier.
+
+  Vorgeladen werden nur 400 und 500 (Fließtext, Navigation, Produkttitel).
+  Die übrigen Schnitte lädt der Browser nur, wenn sie tatsächlich
+  vorkommen.
+{%- endcomment -%}
+<link rel="preload" as="font" type="font/woff2" crossorigin href="{{ 'hanken-grotesk-v12-latin-regular.woff2' | asset_url }}">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="{{ 'hanken-grotesk-v12-latin-500.woff2' | asset_url }}">
+<style>
+  @font-face {
+    font-family: 'Hanken Grotesk';
+    src: url({{ 'hanken-grotesk-v12-latin-300.woff2' | asset_url }}) format('woff2');
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Hanken Grotesk';
+    src: url({{ 'hanken-grotesk-v12-latin-regular.woff2' | asset_url }}) format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Hanken Grotesk';
+    src: url({{ 'hanken-grotesk-v12-latin-500.woff2' | asset_url }}) format('woff2');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Hanken Grotesk';
+    src: url({{ 'hanken-grotesk-v12-latin-600.woff2' | asset_url }}) format('woff2');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Hanken Grotesk';
+    src: url({{ 'hanken-grotesk-v12-latin-700.woff2' | asset_url }}) format('woff2');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Hanken Grotesk';
+    src: url({{ 'hanken-grotesk-v12-latin-800.woff2' | asset_url }}) format('woff2');
+    font-weight: 800;
+    font-style: normal;
+    font-display: swap;
+  }
+</style>

@@ -14,6 +14,22 @@ export default defineConfig({
   build: {
     outDir: 'assets',
     emptyOutDir: false, // assets/ enthält auch von Shopify verwaltete Dateien
+
+    /*
+      WICHTIG: cssCodeSplit muss false sein.
+      Mit dem Default (true) und output.format 'iife' kann Vite kein
+      CSS-Import-Statement erzeugen und schiebt das komplette kompilierte
+      CSS stattdessen als document.createElement('style') in die theme.js.
+      Ergebnis: assets/theme.css bleibt unverändert (veralteter Stand), das
+      CSS wird doppelt geladen und die JS-injizierte Version gewinnt in der
+      Kaskade. false erzwingt genau eine extrahierte CSS-Datei → theme.css.
+
+      Kontrolle nach dem Build:
+        assets/theme.css  beginnt mit "/*! tailwindcss v4..."
+        assets/theme.js   enthält KEIN createElement("style")
+    */
+    cssCodeSplit: false,
+
     rollupOptions: {
       input: { theme: 'src/theme.js' },
       output: {
