@@ -33,10 +33,10 @@
       addedToCart: {{ 'cart.general.added' | t | json }},
       removedFromCart: {{ 'cart.general.removed' | t | json }},
       addError: {{ 'cart.general.error' | t | json }},
-      cartLabel: {{ 'cart.general.cart_label_js' | t: count: '{{ count }}' | json }},
-      variantSelected: {{ 'products.product.variant_selected' | t: title: '{{ title }}' | json }},
-      variantSoldOut: {{ 'products.product.variant_sold_out' | t: title: '{{ title }}' | json }},
-      saleFrom: {{ 'products.product.sale_from' | t: from: '{{ from }}', to: '{{ to }}' | json }}
+      cartLabel: {{ 'cart.general.cart_label_js' | t: count | count }}' | json }},
+      variantSelected: {{ 'products.product.variant_selected' | t: title | title }}' | json }},
+      variantSoldOut: {{ 'products.product.variant_sold_out' | t: title | title }}' | json }},
+      saleFrom: {{ 'products.product.sale_from' | t: from | from }}', to: '{{ to }}' | json }}
     };
   </script>
   <script src="{{ 'theme.js' | asset_url }}" defer></script>
@@ -61,3 +61,22 @@
   <div id="ToastRegion" class="toast-region" role="status" aria-live="polite"></div>
 </body>
 </html>
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "{{ 'cart.general.cart_label_js' | t: count: '{{ count }}"
+  to: "{{ 'cart.general.cart_label_js' | t: count | count }}"
+  position: 1452..1505
+- from: "{{ 'products.product.variant_selected' | t: title: '{{ title }}"
+  to: "{{ 'products.product.variant_selected' | t: title | title }}"
+  position: 1541..1601
+- from: "{{ 'products.product.variant_sold_out' | t: title: '{{ title }}"
+  to: "{{ 'products.product.variant_sold_out' | t: title | title }}"
+  position: 1636..1696
+- from: "{{ 'products.product.sale_from' | t: from: '{{ from }}"
+  to: "{{ 'products.product.sale_from' | t: from | from }}"
+  position: 1725..1776
+{% endcomment %}

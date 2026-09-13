@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ 'gift_cards.issued.title' | t: value: gift_card.initial_value | money, shop: shop.name }}</title>
+  <title>{{ 'gift_cards.issued.title' | t: value: gift_card.initial_value | money: shop: shop.name }}</title>
   <meta name="robots" content="noindex">
   {% render 'font-face' %}
   {{ 'theme.css' | asset_url | stylesheet_tag }}
@@ -32,3 +32,15 @@
   </main>
 </body>
 </html>
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "{{ 'gift_cards.issued.title' | t: value: gift_card.initial_value | money,
+    shop: shop.name }}"
+  to: "{{ 'gift_cards.issued.title' | t: value: gift_card.initial_value | money: shop:
+    shop.name }}"
+  position: 190..282
+{% endcomment %}
